@@ -1,6 +1,14 @@
 # Editing the homepage
 
-After any change, run `quarto render` (or press Render in RStudio), then commit and push.
+After any change to the files below, run `quarto render` (or press Render in RStudio), then commit and push.
+
+## Publications
+
+On GitHub, open **Actions > Add a publication > Run workflow**, paste the DOI and press the green button. The details are looked up, the list is updated and the site is rebuilt, which takes a few minutes. Run `git pull` before you next work on your own computer.
+
+- **Status** is `published` unless you choose `in press` or `under review`.
+- When a preprint or in-press paper comes out, just add the new DOI. If the title is the same, it takes the old entry's place. If the title changed, also type some words of the old title in the last field.
+- To correct a detail, edit `assets/bib/publications_html.bib`. Work without a DOI is added there by hand.
 
 ## Projects
 

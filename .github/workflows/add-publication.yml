@@ -1,0 +1,76 @@
+name: Add a publication
+run-name: Add ${{ inputs.doi }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      doi:
+        description: DOI, or its https://doi.org/ link
+        required: true
+        type: string
+      status:
+        description: Status
+        type: choice
+        options: [published, in press, under review]
+        default: published
+      replaces:
+        description: Only if a preprint came out under a new title. Some words of the old title
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: add-publication
+
+jobs:
+  add:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Install R and Quarto
+        env:
+          QUARTO: 1.6.40
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-rmarkdown
+          curl -fsSL --retry 3 -o /tmp/quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v$QUARTO/quarto-$QUARTO-linux-amd64.deb"
+          sudo dpkg -i /tmp/quarto.deb
+
+      - name: Look up the DOI and add it to the list
+        shell: bash  # stops if the lookup fails, also inside a pipe
+        env:
+          DOI: ${{ inputs.doi }}
+          STATUS: ${{ inputs.status }}
+          REPLACES: ${{ inputs.replaces }}
+        run: |
+          {
+            echo '```bibtex'
+            Rscript assets/R/add_publication.R "$DOI" "$STATUS" "$REPLACES"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild the site
+        run: quarto render
+
+      - name: Save
+        env:
+          DOI: ${{ inputs.doi }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/bib content docs
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Add publication $DOI"
+          git push
+
+      # A push made by a workflow does not start a GitHub Pages build by itself
+      - name: Put it live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
