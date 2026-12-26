@@ -14,7 +14,7 @@ read_pubs <- function(file) {
     e$title <- sub("\\.$", "", gsub("</?span[^>]*>", "", e$title))
     e$shown <- !e$type %in% c("paper-conference", "report")
     e$status <- e[["status"]] %or% "published"
-    e$year <- suppressWarnings(as.integer(unlist(e$issued$`date-parts`)[1]))
+    e$year <- suppressWarnings(as.integer(unlist(e$issued$`date-parts`) %or% NA))[1]
     e
   })
 }
