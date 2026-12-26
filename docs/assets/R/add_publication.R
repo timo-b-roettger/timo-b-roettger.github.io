@@ -42,7 +42,7 @@ find_entries <- function(lines) {
 
 # rec[["issue"]], not rec$issue: R would fall back to "issued" when there is no issue
 make_entry <- function(rec, doi, status, taken) {
-  first <- function(x) if (is.list(x)) x[[1]] else x
+  first <- function(x) if (!is.list(x)) x else if (length(x)) x[[1]]
   title <- trimws(gsub("\\s+", " ", gsub("<[^>]+>", "", first(rec[["title"]]) %or% "")))
   if (!nzchar(title)) stop("The record for ", doi, " has no title", call. = FALSE)
   if (!length(rec[["author"]])) stop("The record for ", doi, " has no authors", call. = FALSE)
@@ -50,6 +50,8 @@ make_entry <- function(rec, doi, status, taken) {
     if (is.null(a$family)) return(paste0("{", a$literal %or% a$name %or% "", "}"))
     paste0(a$family, if (!is.null(a$given)) paste0(", ", a$given))
   }, "")
+  # Catches a mistyped DOI before someone else's paper goes on the homepage
+  if (!any(grepl("rottger|roettger", plain(authors)))) stop(doi, " is \"", title, "\", which does not list Roettger as an author", call. = FALSE)
   year <- as.character(unlist(rec[["issued"]]$`date-parts`)[1])
   if (status == "published" && is.na(year)) stop("The record for ", doi, " has no year", call. = FALSE)
 
@@ -69,7 +71,7 @@ make_entry <- function(rec, doi, status, taken) {
   fields <- list(title = safe(title), author = gsub("([&%#])", "\\\\\\1", paste(authors, collapse = " and ")),
                  year = if (status == "under review") NULL else if (is.na(year)) NULL else year,
                  journal = if (type != "book" && !is.null(venue)) safe(venue),
-                 publisher = if (type == "book" || is.null(venue)) safe(rec[["publisher"]] %or% ""),
+                 publisher = if (type == "book" || is.null(venue)) safe(first(rec[["institution"]])$name %or% rec[["group-title"]] %or% rec[["publisher"]] %or% ""),
                  volume = rec[["volume"]], number = rec[["issue"]],
                  pages = gsub("-+", "--", rec[["page"]] %or% rec[["article-number"]] %or% ""), doi = doi)
   fields <- Filter(function(x) !is.null(x) && nzchar(x), fields)
@@ -84,7 +86,7 @@ add_publication <- function(doi, status = "published", replaces = "", file = bib
   rec <- fetch(doi)
   lines <- readLines(file, encoding = "UTF-8", warn = FALSE)
   entries <- find_entries(lines)
-  title <- plain((if (is.list(rec[["title"]])) rec[["title"]][[1]] else rec[["title"]]) %or% "")
+  title <- plain(unlist(rec[["title"]])[1] %or% "")
 
   hit <- if (nzchar(trimws(replaces)))
     Filter(function(e) grepl(plain(replaces), plain(e$title), fixed = TRUE), entries) else
