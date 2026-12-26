@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ea72dc5fed832574809a9c94082fbbb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-914a72140f756741644dbbbe65003fa2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-f39a8525c0068677932f7b008b1a1245.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -152,8 +152,8 @@ ul.task-list li input[type="checkbox"] {
 <div id="lab" class="band">
 <section id="iconic-lab" class="level2">
 <h2 data-anchor-id="iconic-lab">ICONIC lab</h2>
-<p class="lead">We study how speech sounds come to resemble what they mean using experiments, computational models, and corpus analyses.</p><div class="year"><h3>Postdocs</h3><ul class="people"><li><span class="face" aria-hidden="true">AP</span><div><h4><a href="https://annaspersson.github.io/">Anna Persson</a></h4><p>Works on how vowel systems are shaped and perceived, how listeners adapt to, and how signal systems evolve.</p></div></li></ul></div>
-<div class="year"><h3>PhD students</h3><ul class="people"><li><span class="face" aria-hidden="true">JA</span><div><h4><a href="https://jemimaagnew.com/">Jemima Agnew</a></h4><p>Works on prosody and gesture and how both synchronize in communication.</p></div></li><li><span class="face" aria-hidden="true">EV</span><div><h4><a href="https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/elenacv/index.html">Elena Canamaque Varona</a></h4><p>Uses iterated learning and corpus analyses to iconicity.</p></div></li></ul></div>
+<p class="lead">We study how speech sounds come to resemble what they mean using experiments, computational models, and corpus analyses.</p><div class="year"><h3>Postdocs</h3><ul class="people"><li><span class="face" aria-hidden="true">AP</span><div><h4><a href="https://annaspersson.github.io/">Anna Persson</a></h4><p>Works on how vowel systems are shaped and perceived, how listeners adapt to them, and how signal systems evolve.</p></div></li></ul></div>
+<div class="year"><h3>PhD students</h3><ul class="people"><li><span class="face" aria-hidden="true">JA</span><div><h4><a href="https://jemimaagnew.com/">Jemima Agnew</a></h4><p>Works on prosody and gesture and how both synchronize in communication.</p></div></li><li><span class="face" aria-hidden="true">EV</span><div><h4><a href="https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/elenacv/index.html">Elena Canamaque Varona</a></h4><p>Uses iterated learning and corpus analyses to study iconicity.</p></div></li></ul></div>
 
 </section>
 </div>
@@ -213,7 +213,9 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="contact" class="level2 band">
 <h2 data-anchor-id="contact">Contact</h2>
-<p><a href="mailto:timo.roettger@iln.uio.no" class="mail">timo.roettger@iln.uio.no</a></p>
+<!-- The address is put together on click (assets/js/tabs.html), so that harvesters do not find it -->
+<p id="mail" aria-live="polite"><button type="button" class="mail" data-name="timo.roettger" data-host="iln uio no">Show email address</button></p>
+<noscript><p>timo.roettger [at] iln [dot] uio [dot] no</p></noscript>
 <div class="profiles">
 <p><a href="https://orcid.org/0000-0003-1400-2739">ORCID</a> <a href="https://scholar.google.com/citations?user=aw5VPREAAAAJ&amp;hl=en&amp;inst=4058163445224007304">Google Scholar</a> <a href="https://www.researchgate.net/profile/Timo-Roettger">ResearchGate</a> <a href="https://twitter.com/timoroettger">Twitter</a></p>
 </div>
@@ -259,6 +261,15 @@ ul.task-list li input[type="checkbox"] {
     const r = d.getBoundingClientRect();
     if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
   }));
+
+  // Email address: put together only when someone asks for it
+  document.querySelector('button.mail')?.addEventListener('click', e => {
+    const { name, host } = e.currentTarget.dataset;
+    const address = name + String.fromCharCode(64) + host.split(' ').join('.');
+    const a = Object.assign(document.createElement('a'), { className: 'mail', href: 'mai' + 'lto:' + address, textContent: address });
+    e.currentTarget.replaceWith(a);
+    a.focus();
+  });
 }
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

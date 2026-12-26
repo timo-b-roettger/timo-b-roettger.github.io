@@ -85,7 +85,11 @@ cv_html()
 ::: {#contact .band}
 ## Contact
 
-[timo.roettger@iln.uio.no](mailto:timo.roettger@iln.uio.no){.mail}
+```{=html}
+<!-- The address is put together on click (assets/js/tabs.html), so that harvesters do not find it -->
+<p id="mail" aria-live="polite"><button type="button" class="mail" data-name="timo.roettger" data-host="iln uio no">Show email address</button></p>
+<noscript><p>timo.roettger [at] iln [dot] uio [dot] no</p></noscript>
+```
 
 ::: {.profiles}
 [ORCID](https://orcid.org/0000-0003-1400-2739)

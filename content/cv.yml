@@ -8,7 +8,7 @@
 name: Dr. Timo B. Roettger
 role: Professor of Linguistics
 department: Department of Linguistics and Scandinavian Studies, University of Oslo
-email: timo.roettger@iln.uio.no
+email: "timo.roettger [at] iln [dot] uio [dot] no"  # written out to keep it from harvesters
 web: timo-b-roettger.github.io
 
 sections:

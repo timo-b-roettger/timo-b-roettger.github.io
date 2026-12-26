@@ -26,7 +26,7 @@
 #v(-0.45cm)
 #text(11pt, weight: 600, fill: accent, cv.role) \
 #cv.department \
-#link("mailto:" + cv.email) #h(0.5cm) #link("https://" + cv.web, cv.web)
+#cv.email #h(0.5cm) #link("https://" + cv.web, cv.web)
 
 #for s in cv.sections {
   heading-line(s.title)

@@ -8,7 +8,7 @@ groups:
     people:
       - name: Anna Persson
         url: https://annaspersson.github.io/
-        about: Works on how vowel systems are shaped and perceived, how listeners adapt to, and how signal systems evolve.
+        about: Works on how vowel systems are shaped and perceived, how listeners adapt to them, and how signal systems evolve.
         # photo: anna-persson.jpg
 
   - title: PhD students
@@ -18,7 +18,7 @@ groups:
         about: Works on prosody and gesture and how both synchronize in communication.
       - name: Elena Canamaque Varona
         url: https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/elenacv/index.html
-        about: Uses iterated learning and corpus analyses to iconicity.
+        about: Uses iterated learning and corpus analyses to study iconicity.
 
   - title: Alumni
     people: []
