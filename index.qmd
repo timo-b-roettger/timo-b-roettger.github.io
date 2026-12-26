@@ -21,8 +21,10 @@ include-after-body: assets/js/tabs.html
 # Publications come from assets/bib/publications_html.bib. To add one, add it
 # there with a key of the form authors_title_type_year, where type is "book" or
 # "journalarticle" and year is a year, "press" or "review".
+# Projects and lab members are in content/, see content/README.md.
 # The functions that turn entries into HTML are in assets/R/publications.R.
 source("assets/R/publications.R")
+source("assets/R/content.R")
 pubs <- read_pubs("assets/bib/publications_html.bib")
 ```
 
@@ -40,36 +42,22 @@ I consider myself a cognitive scientist with a focus on human speech. My scienti
 :::
 :::
 
-::: {#research .band}
-## Research
-
-:::: {.goals}
-::: {}
-### How people communicate their intentions using speech
+::: {#projects .band}
+## Projects
 
 ```{r}
 #| results: asis
-print_selected(pubs, c(
-  "Thinking Probabilistically in the Study of Intonational Speech Prosody",
-  "Positional Biases in Predictive Processing of Intonation",
-  "Evidential Strength of Intonational Cues"
-))
+print_projects(pubs)
 ```
 :::
 
-::: {}
-### Better methodological practices across the language sciences
+::: {#lab .band}
+## ICONIC lab
 
 ```{r}
 #| results: asis
-print_selected(pubs, c(
-  "Multidimensional Signals and Analytic Flexibility",
-  "Assessing the Replication Landscape in Experimental Linguistics",
-  "Researcher Degrees of Freedom in Phonetic Sciences"
-))
+print_lab()
 ```
-:::
-::::
 :::
 
 ::: {#publications .band}

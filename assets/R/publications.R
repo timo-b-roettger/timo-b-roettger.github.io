@@ -59,18 +59,6 @@ pub_item <- function(e, year = FALSE) {
           if (nzchar(where)) paste0('<p class="v">', where, "</p>") else "")
 }
 
-html_out <- function(...) cat("\n```{=html}\n", ..., "\n```\n", sep = "")
-
-# A short hand-picked list, by the start of each title
-print_selected <- function(pubs, titles) {
-  items <- vapply(titles, function(t) {
-    hit <- Filter(function(e) startsWith(tolower(gsub("<[^>]+>", "", e$title)), tolower(t)), pubs)
-    if (length(hit) != 1) stop("Expected one publication titled: ", t)
-    pub_item(hit[[1]], year = TRUE)
-  }, "")
-  html_out('<ul class="pubs">', items, "</ul>")
-}
-
 pub_group <- function(label, entries) {
   if (!length(entries)) return("")
   items <- vapply(entries, pub_item, "")
@@ -88,7 +76,7 @@ print_pubs <- function(pubs, open_from) {
     pub_group(y, Filter(function(e) e$year == y, published))
   }, "")
   n_old <- sum(vapply(published, function(e) e$year < open_from, NA))
-  html_out(
+  raw_html(
     pub_group("Under review", is("journalarticle", "review")),
     pub_group("In press", is("journalarticle", "press")),
     paste(groups[years >= open_from], collapse = ""),

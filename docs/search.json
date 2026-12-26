@@ -1,10 +1,17 @@
 [
   {
-    "objectID": "index.html#research",
-    "href": "index.html#research",
+    "objectID": "index.html#projects",
+    "href": "index.html#projects",
     "title": "Timo Roettger",
-    "section": "Research",
-    "text": "Research\n\n\nHow people communicate their intentions using speech\nThinking Probabilistically in the Study of Intonational Speech ProsodyC. Kurumada, T. B. RoettgerWIREs Cognitive Science 13(1), e1579, 2022Positional Biases in Predictive Processing of IntonationT. B. Roettger, M. Franke, J. ColeLanguage, Cognition and Neuroscience 36(3), 342–370, 2021Evidential Strength of Intonational Cues and Rational Adaptation to (Un-)Reliable IntonationT. B. Roettger, M. FrankeCognitive Science 43(7), e12745, 2019\n\n\nBetter methodological practices across the language sciences\nMultidimensional Signals and Analytic Flexibility: Estimating Degrees of Freedom in Human-Speech AnalysesS. Coretta, J. V. Casillas, S. Roessig, … T. B. RoettgerAdvances in Methods and Practices in Psychological Science 6(3), 2023Assessing the Replication Landscape in Experimental LinguisticsK. Kobrock, T. RoettgerGlossa Psycholinguistics 2(1), 1–28, 2023Researcher Degrees of Freedom in Phonetic SciencesT. B. RoettgerLaboratory Phonology: Journal of the Association for Laboratory Phonology 10(1), 1, 2019"
+    "section": "Projects",
+    "text": "Projects\nICONICICONICThe emergence and stabilisation of iconicity in human speech\nSome words sound like what they mean: think of boom. This resemblance between form and meaning is often assumed to fade as languages change. We ask whether it can also emerge and stabilise. In the lab, each new generation of participants learns its words from the previous one, and we measure how the sound of those words shifts along the way.\nWithBodo Winter, Marcus PerlmanFunded byResearch Council of Norway, 2024–2028MoreProject page, Why does the word “huge” sound so large?\nManyLanguagesManyLanguagesBig team science for the language sciences\nManyLanguages is a globally distributed network of language science labs that collects data together for democratically selected studies. It connects researchers and widens the range of languages, participants and projects the field builds on. Data, materials and translations are shared openly.\nMoremany-languages.comBig Team Language Science - Limitations and OpportunitiesM. Faytak, Š. Kadavá, O. Özsoy, C. Xu, E. Buchanan, T. B. RoettgerLinguistics, 2026"
+  },
+  {
+    "objectID": "index.html#iconic-lab",
+    "href": "index.html#iconic-lab",
+    "title": "Timo Roettger",
+    "section": "ICONIC lab",
+    "text": "ICONIC lab\nWe study how speech sounds come to resemble what they mean, at the Department of Linguistics and Scandinavian Studies, University of Oslo.PostdocsAPAnna PerssonWorks on how vowel systems are shaped and perceived, and on how listeners handle variation across speakers.\nPhD studentsJAJemima AgnewWorks on speech, prosody and gesture, especially how people perceive and process speech.EVElena Canamaque VaronaUses iterated learning to study language in interaction."
   },
   {
     "objectID": "index.html#publications",

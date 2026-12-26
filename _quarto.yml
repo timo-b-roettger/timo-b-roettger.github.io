@@ -18,8 +18,10 @@ website:
     pinned: true
     search: false
     right:
-      - text: "Research"
-        href: index.html#research
+      - text: "Projects"
+        href: index.html#projects
+      - text: "ICONIC lab"
+        href: index.html#lab
       - text: "Publications"
         href: index.html#publications
       - text: "CV"
