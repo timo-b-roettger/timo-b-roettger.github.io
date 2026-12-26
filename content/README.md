@@ -21,6 +21,7 @@ One file per project in `content/projects/`. The number at the start of the file
     ---
     title: ICONIC
     subtitle: One line under the title
+    summary: One sentence, shown on the card
     photo: my-photo.jpg              # in assets/img/projects/; leave out if none
     photo_alt: What the photo shows
     funder: Research Council of Norway, 2024–2028
@@ -34,6 +35,8 @@ One file per project in `content/projects/`. The number at the start of the file
         url: https://...
     ---
     The blurb, in Markdown.
+
+The card shows the title, subtitle and summary. Everything else opens with its More button.
 
 ## Lab
 

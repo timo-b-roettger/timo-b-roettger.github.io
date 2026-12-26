@@ -27,5 +27,13 @@
     }), { once: true });
     document.querySelector('.navbar-toggler').click();
   }));
+
+  // Project cards: More opens the details; a click beside them closes them
+  document.querySelectorAll('[data-opens]').forEach(b =>
+    b.addEventListener('click', () => document.getElementById(b.dataset.opens).showModal()));
+  document.querySelectorAll('dialog.project').forEach(d => d.addEventListener('click', e => {
+    const r = d.getBoundingClientRect();
+    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+  }));
 }
 </script>

@@ -66,20 +66,33 @@ a:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-offset
   h3 { margin: 0; opacity: 1; }
 }
 
-.project {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start;
-  & + & { margin-top: clamp(48px, 7vw, 104px); }
-  .pic { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-  // Stands in until the project has a photo
-  .name { display: flex; align-items: flex-end; padding: 24px; background: $accent; color: #fff; font-size: clamp(1.8rem, 4vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
-  h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 8px; }
+.cards {
+  list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  li { display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 1; padding: clamp(20px, 2.2vw, 32px); border-radius: 28px; background: #12302d; }
+  h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 10px; }
+  p { margin: 0 0 12px; line-height: 1.5; }
+  .sub { color: #fff; font-weight: 600; line-height: 1.4; }
+  .button { margin: auto 0 0; min-height: 44px; }
+}
+
+dialog.project {
+  width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(24px, 4vw, 44px); border: 0; border-radius: 28px; background: #12302d; color: $body-color;
+  &::backdrop { background: rgba(0, 0, 0, .8); }
+  img { width: 100%; border-radius: 16px; margin-bottom: 24px; }
+  h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; margin: 0 48px 8px 0; }
   .sub { color: #fff; font-weight: 600; font-size: 1.1rem; }
-  .text > p { max-width: 40em; }
   dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 24px; margin: 24px 0; }
+  dl:last-child { margin-bottom: 0; }
   dt { font-weight: 400; color: #a9b4b2; }
   dd { margin: 0; }
   a { text-decoration-color: $accent; text-underline-offset: 4px; }
+  .pubs li { border-color: #2a4a46; }
+  form { position: sticky; top: 0; height: 0; z-index: 1; text-align: right; }
+  .close { width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 50%; background: $accent; color: #fff; font-size: 1.6rem; line-height: 1; }
+  .close:hover { background: #fff; color: #000; }
 }
+body:has(dialog[open]) { overflow: hidden; }
 
 .lead { max-width: 36em; font-size: 1.2rem; margin-bottom: clamp(28px, 4vw, 48px); }
 .people {
@@ -139,10 +152,13 @@ summary:hover { background: $accent; }
       mask-image: linear-gradient(to bottom, #000 72%, transparent); }
     .intro { width: auto; max-width: 620px; padding: 0 $gutter; margin-top: -12px; }
   }
-  .project .name { display: none; }
-  .project, .year { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .year { grid-template-columns: minmax(0, 1fr); }
   .year { gap: 14px; }
   .cv li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
-@media (max-width: 640px) { .people { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .people, .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards li { aspect-ratio: auto; min-height: 17rem; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
