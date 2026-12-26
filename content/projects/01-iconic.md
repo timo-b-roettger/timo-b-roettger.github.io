@@ -15,4 +15,4 @@ links:
     url: https://www.uio.no/english/research/research-news/articles/2026/why-does-the-word-huge-sound-so-large.html
 ---
 
-Some words sound like what they mean: think of *boom*. This resemblance between form and meaning is often assumed to fade as languages change. We ask whether it can also emerge and stabilise. In the lab, each new generation of participants learns its words from the previous one, and we measure how the sound of those words shifts along the way.
+Language is full of iconicity, i.e. some words sound or look like what they mean: think of *woof* or *crash*. This resemblance between form and meaning is often assumed to erode as languages change. We ask under which conditions it erodes and whether it can also emerge and stabilise. In the lab, we use iterated learning experiments, computational models and multimodal corpus analyses to understand our iconic habits and how they affect communication systems over time.
