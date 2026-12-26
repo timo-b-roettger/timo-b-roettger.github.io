@@ -113,10 +113,8 @@ summary::-webkit-details-marker { display: none; }
 summary:hover { background: $accent; }
 
 .cv {
-  list-style: none; padding: 0; margin: 0 0 40px;
-  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1.2fr); gap: 24px; padding: 18px 0; border-top: 1px solid $line; font-size: 1.1rem; }
-  b { color: #fff; font-weight: 600; }
-  i { font-style: normal; }
+  li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; }
+  .when { color: #a9b4b2; font-size: .92rem; line-height: 1.6; }
 }
 
 #contact {

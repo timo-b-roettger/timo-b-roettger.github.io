@@ -1,0 +1,87 @@
+# Your CV. The CV section of the homepage and the PDF are both built from this
+# file, so change things here only. The publication list in the PDF comes from
+# assets/bib/publications_html.bib and needs nothing here.
+#
+# Each entry can have: when, title, place, note, amount, duties.
+# "amount" and "duties" are shown in the PDF only.
+
+name: Dr. Timo B. Roettger
+role: Professor of Linguistics
+department: Department of Linguistics and Scandinavian Studies, University of Oslo
+email: timo.roettger@iln.uio.no
+web: timo-b-roettger.github.io
+
+sections:
+  - title: Appointments
+    entries:
+      - when: since 2022
+        title: Professor
+        place: University of Oslo, Department of Linguistics and Scandinavian Studies
+      - when: 2020–2022
+        title: Associate Professor
+        place: University of Oslo, Department of Linguistics and Scandinavian Studies
+      - when: 2020
+        title: Postdoctoral researcher
+        place: University of Osnabrück, Institute of Cognitive Science, Cognitive Modeling Group
+        note: "Supervisor: Michael Franke"
+      - when: 2018–2019
+        title: Postdoctoral researcher
+        place: Northwestern University, Department of Linguistics, Prosody and Speech Dynamics Lab
+        note: "Supervisor: Jennifer Cole"
+      - when: 2016–2017
+        title: Postdoctoral researcher
+        place: University of Cologne, Department of Linguistics – Phonetics
+        note: "Supervisor: Martine Grice"
+
+  - title: Education
+    entries:
+      - when: 2016
+        title: Ph.D. in Phonetics (summa cum laude)
+        place: University of Cologne, Department of Linguistics – Phonetics
+        note: "Thesis: Stress and Intonation in Tashlhiyt Berber"
+      - when: 2012
+        title: M.A. in Linguistics & Phonetics (awarded with honors)
+        place: University of Cologne, Department of Linguistics
+        note: "Thesis: Incomplete Neutralization – A Cognitive Artifact of Lexical Co-Activation?"
+      - when: 2010
+        title: B.A. in Linguistics & Phonetics, German Language & Literature
+        place: University of Cologne, Department of Linguistics
+        note: "Thesis: Zur Generalisierbarkeit wortprosodischer Phänomene im Lexikon (‘On the Generalizability of Word Prosodic Phenomena in the Lexicon’)"
+
+  - title: Funding
+    entries:
+      - when: 2024–2028
+        title: ICONIC – The emergence and stabilisation of iconicity in human speech (PI)
+        place: Norwegian Research Council, Researcher Project for Experienced Researchers
+        amount: "~€1,010,000"
+      - when: 2017–2018
+        title: UoC Graduate and Young Researcher Program (GYRP)
+        place: University of Cologne
+        note: Postdoc research grant for “TraMOUS – Tracking Hand Movements to Unravel the Dynamics of Speech Processing”
+        amount: "€49,000"
+
+  - title: Leadership
+    entries:
+      - when: since 2023
+        title: ManyLanguages Consortium
+        place: Director
+        duties: >-
+          Creation of infrastructure, communication channels and website; definition of organisational structure,
+          including personnel election mechanisms, study selection mechanisms, role definitions and code of conduct;
+          recruitment of leadership team and members.
+      - when: 2021–2024
+        title: Norway Reproducibility Network (NORRN)
+        place: Initiating member, Steering Committee, Research Coordinator
+        duties: >-
+          Creation of infrastructure, communication channels and website; definition of organisational structure,
+          including personnel election mechanisms, study selection mechanisms, role definitions and code of conduct;
+          oversight and project management of NORRN research projects.
+
+# Shown in the PDF above the publication list. The numbers are typed by hand.
+publication_summary: >-
+  Of my 46 peer-reviewed publications, I am sole or shared first author on 28, senior author (last) on 4, and
+  contributing author on 14, reflecting a strong independent research profile combined with leadership and collegial
+  cooperation in international collaborations and team science projects. I have given a total of 30 invited talks at
+  workshops and colloquia, and >50 (co-)authored presentations at international conferences with peer-reviewing, 30 of
+  which I have presented myself. While reductive measures of impact never provide a full picture, my citations (via
+  Google Scholar) indicate a strong impact of my work with >2000 citations and an h-index of 26.

@@ -22,9 +22,11 @@ include-after-body: assets/js/tabs.html
 # there with a key of the form authors_title_type_year, where type is "book" or
 # "journalarticle" and year is a year, "press" or "review".
 # Projects and lab members are in content/, see content/README.md.
+# The CV is in content/cv.yml.
 # The functions that turn entries into HTML are in assets/R/publications.R.
 source("assets/R/publications.R")
 source("assets/R/content.R")
+source("assets/R/cv.R")
 pubs <- read_pubs("assets/bib/publications_html.bib")
 ```
 
@@ -72,18 +74,12 @@ print_pubs(pubs, open_from = 2022)
 ::: {#cv .band}
 ## CV
 
-```{=html}
-<ol class="cv">
-<li><span>since 2022</span><b>Professor in Linguistics</b><i>University of Oslo</i></li>
-<li><span>2020–2021</span><b>Associate Professor in Linguistics</b><i>University of Oslo</i></li>
-<li><span>2020</span><b>Postdoc in Cognitive Science</b><i>University of Osnabrück</i></li>
-<li><span>2018–2019</span><b>Postdoc in Linguistics</b><i>Northwestern University</i></li>
-<li><span>2016–2017</span><b>Postdoc in Phonetics</b><i>University of Cologne</i></li>
-<li><span>2016</span><b>PhD in Phonetics</b><i>University of Cologne</i></li>
-</ol>
+```{r}
+#| results: asis
+cv_html()
 ```
 
-[Detailed CV (PDF)](assets/pdf/New_CV_Timo_Roettger.pdf){.button}
+[Download CV (PDF)](assets/pdf/CV_Timo_Roettger.pdf){.button} [Extended CV, November 2025 (PDF)](assets/pdf/New_CV_Timo_Roettger.pdf){.button .quiet}
 :::
 
 ::: {#contact .band}
