@@ -14,24 +14,23 @@ website:
   open-graph: true
   #google-analytics: "UA-49437230-1"
   navbar:
-    background: white
-    left:
+    background: "#000000"
+    pinned: true
+    search: false
+    right:
       - text: "Research"
-        href: research.html
-      # - text: "Code"
-      #   href: code.html
-      # - text: "Teaching"
-      #   href: teaching.html
-      # - text: "Posts"
-      #   href: blog.html
+        href: index.html#research
+      - text: "Publications"
+        href: index.html#publications
+      - text: "CV"
+        href: index.html#cv
+      - text: "Contact"
+        href: index.html#contact
   page-footer:
     center: 
-      - text: "© Copyright 2024"
+      - text: "© Copyright 2026"
 
 format:
   html:
-    theme:
-      light: ./assets/css/theme-light.scss
-      #dark: [darkly, ./assets/css/theme-dark.scss]
+    theme: ./assets/css/theme.scss
     toc: true
-

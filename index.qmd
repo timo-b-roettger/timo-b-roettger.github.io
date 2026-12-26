@@ -1,168 +1,112 @@
 ---
-title: "Timo B. Roettger"
-image: "./assets/img/About_face.jpg"
-# was .png
-page-layout: full
+pagetitle: "Timo B. Roettger"
+description: "Professor of Linguistics at the University of Oslo. Cognitive scientist working on human speech and on better methods across the language sciences."
+image: "./assets/img/portrait.jpg"
+page-layout: custom
 toc: false
-about:
-  id: hero-heading
-  template: trestles
-  image-width: 15em
-  image-shape: round
-  links:
-    - text: "{{< fa envelope size=2xl >}}"
-      href: mailto:timo.roettger@iln.uio.no
-    - text: "{{< ai orcid size=2xl >}}"
-      href: https://orcid.org/0000-0003-1400-2739
-    - text: "{{< ai google-scholar size=2xl >}}"
-      href: https://scholar.google.com/citations?user=aw5VPREAAAAJ&hl=en&inst=4058163445224007304
-    - text: "{{< ai researchgate size=2xl >}}"
-      href: https://www.researchgate.net/profile/Timo-Roettger
-    - text: "{{< fa brands twitter size=2xl >}}"
-      href: https://twitter.com/timoroettger
-    #- text: "{{< fa brands fa bluesky size=2xl >}}"
-    #  href: https://bsky.app/profile/timoroettger.bsky.social
+anchor-sections: false
 engine: knitr
+execute:
+  echo: false
+aliases:
+  - research.html
+  - about.html
+include-after-body: assets/js/tabs.html
 ---
 
-```{css}
-/*| echo: false */
-
-.about-entity {
-  padding-top: 100px;
-}
-
-.about-link {
-  color: #EB9937 !important;
-  padding: 10px !important;
-  border: 0 !important;
-  border-radius: 5px !important;
-  background-color: transparent !important;
-}
-
-.about-link:hover {
-  background-color: #fff !important;
-  
-}
-
-h1 {
-  line-height: 1.1;
-  margin-bottom: 4px;
-  font-size: 1.5em;
-  color: #000000 !important;
-}
-
-h3 {
-  color: #000000;
-  margin-bottom: 8px;
-  margin-top: 0px;
-}
-
-h4 {
-  color: #EB9937;
-  text-transform: none;
-  font-size: 18px;
-  margin-top: 0px;
-}
-
-.myfooter {
-  color: #fff;
-  background-color: #fff;
-  font-size: 0;
-}
-
-.myfooter img {
-  width: 0;
-}
-
-```
-
 ```{r}
-#| label: printing-functions
-#| echo: false
+#| label: setup
+#| include: false
 
-wrap_li <- function(text = "text", fa = "fas fa-graduation-cap") {
-  li <- paste0("<li><i class='fa-li ", fa, "'></i>", text, "</li>\n")
-  return(li)
-}
-
-print_list <- function(text = "text", fa = "fas fa-graduation-cap") {
-  open_ul  <- "<ul class='ul-edu fa-ul'>"
-  close_ul <- "</ul>"
-  items    <- wrap_li(text, fa)
-
-  cat(paste0(open_ul, "\n"), items, paste0("\n", close_ul))
-}
-
+# Publications come from assets/bib/publications_html.bib. To add one, add it
+# there with a key of the form authors_title_type_year, where type is "book" or
+# "journalarticle" and year is a year, "press" or "review".
+# The functions that turn entries into HTML are in assets/R/publications.R.
+source("assets/R/publications.R")
+pubs <- read_pubs("assets/bib/publications_html.bib")
 ```
 
-### Cognitive Science - Methodological Reform - Language  
+::: {#home}
+![](assets/img/portrait.jpg){.portrait fig-alt="Portrait of Timo B. Roettger, smiling, in a dark knitted sweater against a dark green background"}
 
-#### Professor of Linguistics at University of Oslo
+::: {.intro}
+# Timo B. Roettger
 
-<p align="justify">
+[Professor of Linguistics at the University of Oslo]{.role}
+
 I consider myself a cognitive scientist with a focus on human speech. My scientific work has two goals: to understand how people communicate their intentions using speech and to help improve methodological practices across the language sciences.
-</p>
 
-<p align="left">
-<img src="/docs/assets/img/page_icon.png" width="50"> 
-<a href="https://github.com/timo-b-roettger/timo-b-roettger.github.io/blob/main/docs/assets/pdf/New_CV_Timo_Roettger.pdf">Detailed CV</a>
-
-
-
-<br>
-
-
-<!-- :::: {style="display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 10px;"} -->
-
-<!-- ::: {} -->
-
-<!-- ##### Expertise -->
-
-<!-- ```{r} -->
-<!-- #| label: interests -->
-<!-- #| echo: false -->
-<!-- #| results: 'asis' -->
-
-<!-- ul <- "- " -->
-<!-- elements <- c( -->
-<!--  "Phonetics/Phonology", -->
-<!--  "Speech production & perception", -->
-<!--  "Real-time processing", -->
-<!--  "Speech adaptation", -->
-<!--  "Metascience", -->
-<!--  "Statistics", -->
-<!--  "Data visualization", -->
-<!--  "Presentation design" -->
-<!-- ) -->
-<!-- glue::glue("{ul}{elements}") -->
-<!-- ``` -->
-
-<!-- ::: -->
-
-::: {}
-
-##### CV in a nutshell
-
-```{r}
-#| label: print-ed
-#| echo: false
-#| results: 'asis'
-print_list(
-  text = c( 
-    "Professor in Linguistics, since 2022, University of Oslo",
-    "Associate Professor in Linguistics, 2020-2021, University of Oslo",
-    "Postdoc in Cognitive Science, 2020, University of Osnabrück",
-    "Postdoc in Linguistics, 2018-2019, Northwestern University",
-    "Postdoc in Phonetics, 2016-2017, University of Cologne", 
-    "PhD in Phonetics, 2016, University of Cologne" 
-    )
-  )
-
-  
-```
-
-
+[Read my work](#publications){.button} [Get in touch](#contact){.button .quiet}
+:::
 :::
 
+::: {#research .band}
+## Research
 
+:::: {.goals}
+::: {}
+### How people communicate their intentions using speech
+
+```{r}
+#| results: asis
+print_selected(pubs, c(
+  "Thinking Probabilistically in the Study of Intonational Speech Prosody",
+  "Positional Biases in Predictive Processing of Intonation",
+  "Evidential Strength of Intonational Cues"
+))
+```
+:::
+
+::: {}
+### Better methodological practices across the language sciences
+
+```{r}
+#| results: asis
+print_selected(pubs, c(
+  "Multidimensional Signals and Analytic Flexibility",
+  "Assessing the Replication Landscape in Experimental Linguistics",
+  "Researcher Degrees of Freedom in Phonetic Sciences"
+))
+```
+:::
+::::
+:::
+
+::: {#publications .band}
+## Publications
+
+```{r}
+#| results: asis
+print_pubs(pubs, open_from = 2022)
+```
+:::
+
+::: {#cv .band}
+## CV
+
+```{=html}
+<ol class="cv">
+<li><span>since 2022</span><b>Professor in Linguistics</b><i>University of Oslo</i></li>
+<li><span>2020–2021</span><b>Associate Professor in Linguistics</b><i>University of Oslo</i></li>
+<li><span>2020</span><b>Postdoc in Cognitive Science</b><i>University of Osnabrück</i></li>
+<li><span>2018–2019</span><b>Postdoc in Linguistics</b><i>Northwestern University</i></li>
+<li><span>2016–2017</span><b>Postdoc in Phonetics</b><i>University of Cologne</i></li>
+<li><span>2016</span><b>PhD in Phonetics</b><i>University of Cologne</i></li>
+</ol>
+```
+
+[Detailed CV (PDF)](assets/pdf/New_CV_Timo_Roettger.pdf){.button}
+:::
+
+::: {#contact .band}
+## Contact
+
+[timo.roettger@iln.uio.no](mailto:timo.roettger@iln.uio.no){.mail}
+
+::: {.profiles}
+[ORCID](https://orcid.org/0000-0003-1400-2739)
+[Google Scholar](https://scholar.google.com/citations?user=aw5VPREAAAAJ&hl=en&inst=4058163445224007304)
+[ResearchGate](https://www.researchgate.net/profile/Timo-Roettger)
+[Twitter](https://twitter.com/timoroettger)
+:::
+:::
