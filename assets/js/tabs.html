@@ -1,0 +1,31 @@
+<script>
+{
+  // Mark the menu tab of the section in view, and close the phone menu after a tap
+  const tabs = [...document.querySelectorAll('.navbar-nav .nav-link')].filter(a => a.hash);
+  const sections = tabs.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    const line = innerHeight * 0.4;
+    let now = -1;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) now = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = tabs.length - 1;
+    tabs.forEach((a, i) => {
+      a.classList.toggle('here', i === now);
+      i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // On a phone, wait until the menu has closed, because closing it moves the page
+  tabs.forEach((a, i) => a.addEventListener('click', e => {
+    const menu = document.querySelector('.navbar-collapse.show');
+    if (!menu || !sections[i]) return;
+    e.preventDefault();
+    menu.addEventListener('hidden.bs.collapse', () => requestAnimationFrame(() => {
+      history.pushState(null, '', a.hash);
+      sections[i].scrollIntoView();
+    }), { once: true });
+    document.querySelector('.navbar-toggler').click();
+  }));
+}
+</script>

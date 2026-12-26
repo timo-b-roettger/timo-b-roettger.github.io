@@ -1,0 +1,26 @@
+# See content/README.md. Groups and people appear in this order.
+intro: >
+  We study how speech sounds come to resemble what they mean,
+  at the Department of Linguistics and Scandinavian Studies, University of Oslo.
+
+groups:
+  - title: Postdocs
+    people:
+      - name: Anna Persson
+        url: https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/annapers/index.html
+        about: Works on how vowel systems are shaped and perceived, and on how listeners handle variation across speakers.
+        # photo: anna-persson.jpg
+
+  - title: PhD students
+    people:
+      - name: Jemima Agnew
+        url: https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/jemimaag/index.html
+        about: Works on speech, prosody and gesture, especially how people perceive and process speech.
+      - name: Elena Canamaque Varona
+        url: https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/elenacv/index.html
+        about: Uses iterated learning to study language in interaction.
+
+  - title: Alumni
+    people: []
+      # - name: ...
+      #   about: PhD 2024, now at ...
