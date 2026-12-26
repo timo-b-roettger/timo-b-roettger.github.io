@@ -3,6 +3,7 @@
 
 cv_html <- function(file = "content/cv.yml") {
   cv <- yaml::read_yaml(file)
+  cv$sections <- Filter(function(s) !isTRUE(s$pdf_only), cv$sections)
   line <- function(x, class) if (!is.null(x)) sprintf('<p class="%s">%s</p>', class, esc(x))
   entry <- function(e) paste0('<li><span class="when">', esc(e$when), "</span><div>", line(e$title, "t"),
                               line(e$place, "a"), line(e$note, "a"), "</div></li>")

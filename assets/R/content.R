@@ -1,4 +1,4 @@
-# Turn content/projects/*.md and content/lab.yml into homepage sections.
+# Turn content/projects/*.md, content/lab.yml and content/metrics.yml into homepage sections.
 # How to edit those files is described in content/README.md.
 
 esc <- function(x) htmltools::htmlEscape(x, TRUE)
@@ -71,4 +71,12 @@ print_lab <- function(file = "content/lab.yml") {
            paste(vapply(g$people, person, ""), collapse = ""), "</ul></div>")
   }, "")
   raw_html('<p class="lead">', esc(trimws(lab$intro)), "</p>", paste(groups, collapse = "\n"))
+}
+
+print_metrics <- function(file = "content/metrics.yml", profile = "https://scholar.google.com/citations?user=aw5VPREAAAAJ&hl=en") {
+  m <- yaml::read_yaml(file)
+  figure <- function(label, x) if (!is.null(x)) paste0("<div><dt>", label, "</dt><dd>", esc(x), "</dd></div>")
+  raw_html('<div class="metrics"><dl>', figure("Citations", m$citations), figure("h-index", m$h_index),
+           figure("i10-index", m$i10_index), "</dl><p>", esc(trimws(m$disclaimer)), " Source: ",
+           link_to("Google Scholar", profile), ", ", esc(m$as_of), ".</p></div>")
 }

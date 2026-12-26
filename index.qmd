@@ -67,6 +67,7 @@ print_lab()
 
 ```{r}
 #| results: asis
+print_metrics()
 print_pubs(pubs, open_from = 2022)
 ```
 :::
@@ -95,6 +96,7 @@ cv_html()
 [ORCID](https://orcid.org/0000-0003-1400-2739)
 [Google Scholar](https://scholar.google.com/citations?user=aw5VPREAAAAJ&hl=en&inst=4058163445224007304)
 [ResearchGate](https://www.researchgate.net/profile/Timo-Roettger)
-[Twitter](https://twitter.com/timoroettger)
+[Bluesky](https://bsky.app/profile/timoroettger.bsky.social)
+[LinkedIn](https://www.linkedin.com/in/timo-b-roettger)
 :::
 :::
