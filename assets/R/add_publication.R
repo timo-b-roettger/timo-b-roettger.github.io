@@ -43,7 +43,7 @@ find_entries <- function(lines) {
 # rec[["issue"]], not rec$issue: R would fall back to "issued" when there is no issue
 make_entry <- function(rec, doi, status, taken) {
   first <- function(x) if (!is.list(x)) x else if (length(x)) x[[1]]
-  title <- trimws(gsub("\\s+", " ", gsub("<[^>]+>", "", first(rec[["title"]]) %or% "")))
+  title <- trimws(gsub("[[:space:]\u00a0]+", " ", gsub("<[^>]+>", "", first(rec[["title"]]) %or% "")))
   if (!nzchar(title)) stop("The record for ", doi, " has no title", call. = FALSE)
   if (!length(rec[["author"]])) stop("The record for ", doi, " has no authors", call. = FALSE)
   authors <- vapply(rec[["author"]], function(a) {
@@ -70,6 +70,7 @@ make_entry <- function(rec, doi, status, taken) {
   safe <- function(x) gsub("([&%#])", "\\\\\\1", gsub("&amp;", "&", gsub("[{}\\\\]", "", x)))
   fields <- list(title = safe(title), author = gsub("([&%#])", "\\\\\\1", paste(authors, collapse = " and ")),
                  year = if (status == "under review") NULL else if (is.na(year)) NULL else year,
+                 pubstate = if (status != "published") status,
                  journal = if (type != "book" && !is.null(venue)) safe(venue),
                  publisher = if (type == "book" || is.null(venue)) safe(first(rec[["institution"]])$name %or% rec[["group-title"]] %or% rec[["publisher"]] %or% ""),
                  volume = rec[["volume"]], number = rec[["issue"]],

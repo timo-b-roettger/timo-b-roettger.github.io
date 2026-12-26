@@ -1,15 +1,16 @@
 # Editing the homepage
 
-After any change to the files below, run `quarto render` (or press Render in RStudio), then commit and push.
+Everything here can be edited on GitHub: open a file, press the pencil, change it and press **Commit changes**. The site rebuilds itself, which takes a few minutes. If something is wrong with the change, GitHub emails you and the site stays as it was. The runs are listed under **Actions**.
+
+Run `git pull` before you next work on your own computer.
 
 ## Publications
 
-On GitHub, open **Actions > Add a publication > Run workflow**, paste the DOI and press the green button. The details are looked up, the list is updated and the site is rebuilt, which takes a few minutes. Run `git pull` before you next work on your own computer.
+**Add a paper, or swap a preprint for the published version:** open **Actions > Add a publication > Run workflow** and paste the DOI. If the title is the same, the new entry takes the old one's place. If the title changed, also type some words of the old title in the last field.
 
-- **Status** is `published` unless you choose `in press` or `under review`.
-- When a preprint or in-press paper comes out, just add the new DOI. If the title is the same, it takes the old entry's place. If the title changed, also type some words of the old title in the last field.
-- The citation figures above the list are in `content/metrics.yml`. Copy them from Google Scholar now and then, and change the date with them.
-- To correct a detail, edit `assets/bib/publications_html.bib`. Work without a DOI is added there by hand.
+**Change an existing entry:** edit [publications_html.bib](https://github.com/timo-b-roettger/timo-b-roettger.github.io/edit/main/assets/bib/publications_html.bib). The top of the file explains how. This is also where work without a DOI is added.
+
+**Citation figures:** edit `content/metrics.yml`. Copy them from Google Scholar now and then, and change the date with them.
 
 ## CV
 
@@ -30,7 +31,7 @@ One file per project in `content/projects/`. The number at the start of the file
       - name: Bodo Winter
         url: https://...             # optional
     papers:                          # keys from assets/bib/publications_html.bib
-      - faytak-etal_Bigteam_journalarticle_press
+      - faytak-etal_Team_journalarticle_2026
     links:
       - text: Project page
         url: https://...

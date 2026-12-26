@@ -18,9 +18,7 @@ include-after-body: assets/js/tabs.html
 #| label: setup
 #| include: false
 
-# Publications come from assets/bib/publications_html.bib. To add one, add it
-# there with a key of the form authors_title_type_year, where type is "book" or
-# "journalarticle" and year is a year, "press" or "review".
+# Publications come from assets/bib/publications_html.bib, which explains itself.
 # Projects and lab members are in content/, see content/README.md.
 # The CV is in content/cv.yml.
 # The functions that turn entries into HTML are in assets/R/publications.R.
