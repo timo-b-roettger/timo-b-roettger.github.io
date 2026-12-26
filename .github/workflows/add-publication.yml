@@ -22,7 +22,7 @@ permissions:
   contents: write
   pages: write
 
-concurrency: add-publication
+concurrency: site
 
 jobs:
   add:

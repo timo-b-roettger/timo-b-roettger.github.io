@@ -12,10 +12,9 @@ read_pubs <- function(file) {
   entries <- rmarkdown::pandoc_citeproc_convert(tmp, type = "list")
   lapply(entries, function(e) {
     e$title <- sub("\\.$", "", gsub("</?span[^>]*>", "", e$title))
-    key <- strsplit(e$id, "_")[[1]]
-    e$type_check <- key[3]
-    e$status <- key[4]
-    e$year <- suppressWarnings(as.integer(unlist(e$issued$`date-parts`)[1]))
+    e$shown <- !e$type %in% c("paper-conference", "report")
+    e$status <- e[["status"]] %or% "published"
+    e$year <- suppressWarnings(as.integer(unlist(e$issued$`date-parts`) %or% NA))[1]
     e
   })
 }
@@ -66,12 +65,13 @@ pub_item <- function(e, year = FALSE) {
 
 # Under review, in press, then each year from the latest
 pub_groups <- function(pubs) {
-  is <- function(status) Filter(function(e) e$type_check == "journalarticle" && e$status == status, pubs)
-  published <- Filter(function(e) e$type_check %in% c("journalarticle", "book") &&
-                        !e$status %in% c("press", "review", "preparation"), pubs)
+  is <- function(status) Filter(function(e) e$shown && e$status == status, pubs)
+  published <- is("published")
+  no_year <- Filter(function(e) is.na(e$year), published)
+  if (length(no_year)) stop("Needs a year, or a pubstate: ", no_year[[1]]$id)
   years <- sort(unique(vapply(published, function(e) e$year, 1L)), decreasing = TRUE)
-  groups <- c(list(list(label = "Under review", year = Inf, entries = is("review")),
-                   list(label = "In press", year = Inf, entries = is("press"))),
+  groups <- c(list(list(label = "Under review", year = Inf, entries = is("under review")),
+                   list(label = "In press", year = Inf, entries = is("in press"))),
               lapply(years, function(y) list(label = y, year = y, entries = Filter(function(e) e$year == y, published))))
   Filter(function(g) length(g$entries) > 0, groups)
 }

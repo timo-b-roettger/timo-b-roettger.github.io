@@ -1,0 +1,68 @@
+name: Rebuild the site
+
+# Runs when texts, publications or photos are changed on GitHub, so that nobody
+# has to render the site on their own computer first.
+on:
+  push:
+    branches: [main]
+    paths: ["content/**", "assets/bib/**", "assets/img/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: site
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: See if the push already contains the rendered site
+        id: check
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -n "$BEFORE" ] && git diff --name-only "$BEFORE" "$AFTER" | grep -q '^docs/'; then
+            echo "Already rendered, nothing to do"
+          else
+            echo "needed=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install R and Quarto
+        if: steps.check.outputs.needed
+        env:
+          QUARTO: 1.6.40
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-rmarkdown
+          curl -fsSL --retry 3 -o /tmp/quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v$QUARTO/quarto-$QUARTO-linux-amd64.deb"
+          sudo dpkg -i /tmp/quarto.deb
+
+      - name: Rebuild the site
+        if: steps.check.outputs.needed
+        run: quarto render
+
+      - name: Save
+        if: steps.check.outputs.needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pdf docs
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Rebuild the site"
+          git push
+
+      # A push made by a workflow does not start a GitHub Pages build by itself
+      - name: Put it live
+        if: steps.check.outputs.needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
