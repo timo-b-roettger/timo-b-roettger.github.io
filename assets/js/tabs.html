@@ -27,5 +27,22 @@
     }), { once: true });
     document.querySelector('.navbar-toggler').click();
   }));
+
+  // Project cards: More opens the details; a click beside them closes them
+  document.querySelectorAll('[data-opens]').forEach(b =>
+    b.addEventListener('click', () => document.getElementById(b.dataset.opens).showModal()));
+  document.querySelectorAll('dialog.project').forEach(d => d.addEventListener('click', e => {
+    const r = d.getBoundingClientRect();
+    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+  }));
+
+  // Email address: put together only when someone asks for it
+  document.querySelector('button.mail')?.addEventListener('click', e => {
+    const { name, host } = e.currentTarget.dataset;
+    const address = name + String.fromCharCode(64) + host.split(' ').join('.');
+    const a = Object.assign(document.createElement('a'), { className: 'mail', href: 'mai' + 'lto:' + address, textContent: address });
+    e.currentTarget.replaceWith(a);
+    a.focus();
+  });
 }
 </script>

@@ -45,42 +45,46 @@ link_of <- function(e) {
   if (grepl("^http", doi)) doi else paste0("https://doi.org/", doi)
 }
 
-pub_item <- function(e, year = FALSE) {
-  url <- link_of(e)
-  title <- if (is.null(url)) e$title else
-    sprintf('<a href="%s">%s</a>', htmltools::htmlEscape(url, TRUE), e$title)
+venue_line <- function(e, year = FALSE) {
   venue <- e$`container-title` %or% e$publisher %or% ""
   numbers <- paste0(e$volume %or% "", if (!is.null(e$volume) && !is.null(e[["issue"]])) paste0("(", e[["issue"]], ")"))
   where <- paste(c(if (nzchar(venue)) paste0("<i>", venue, "</i>"),
                    if (nzchar(numbers)) numbers), collapse = " ")
   if (!is.null(e$page)) where <- paste0(where, ", ", gsub("-+", "–", e$page))
   if (year) where <- paste(c(if (nzchar(where)) where, e$year), collapse = ", ")
+  where
+}
+
+pub_item <- function(e, year = FALSE) {
+  url <- link_of(e)
+  title <- if (is.null(url)) e$title else
+    sprintf('<a href="%s">%s</a>', htmltools::htmlEscape(url, TRUE), e$title)
+  where <- venue_line(e, year)
   sprintf('<li><p class="t">%s</p><p class="a">%s</p>%s</li>', title, author_line(e),
           if (nzchar(where)) paste0('<p class="v">', where, "</p>") else "")
 }
 
-pub_group <- function(label, entries) {
-  if (!length(entries)) return("")
-  items <- vapply(entries, pub_item, "")
-  paste0('<div class="year"><h3>', label, '</h3><ul class="pubs">',
-         paste(items, collapse = "\n"), "</ul></div>\n")
-}
-
-# Everything, by year; years before `open_from` start folded
-print_pubs <- function(pubs, open_from) {
-  is <- function(type, status) Filter(function(e) e$type_check %in% type && e$status %in% status, pubs)
+# Under review, in press, then each year from the latest
+pub_groups <- function(pubs) {
+  is <- function(status) Filter(function(e) e$type_check == "journalarticle" && e$status == status, pubs)
   published <- Filter(function(e) e$type_check %in% c("journalarticle", "book") &&
                         !e$status %in% c("press", "review", "preparation"), pubs)
   years <- sort(unique(vapply(published, function(e) e$year, 1L)), decreasing = TRUE)
-  groups <- vapply(years, function(y) {
-    pub_group(y, Filter(function(e) e$year == y, published))
-  }, "")
-  n_old <- sum(vapply(published, function(e) e$year < open_from, NA))
-  raw_html(
-    pub_group("Under review", is("journalarticle", "review")),
-    pub_group("In press", is("journalarticle", "press")),
-    paste(groups[years >= open_from], collapse = ""),
-    "<details><summary>Show ", n_old, " earlier publications, ", min(years), "–", open_from - 1, "</summary>",
-    paste(groups[years < open_from], collapse = ""), "</details>"
-  )
+  groups <- c(list(list(label = "Under review", year = Inf, entries = is("review")),
+                   list(label = "In press", year = Inf, entries = is("press"))),
+              lapply(years, function(y) list(label = y, year = y, entries = Filter(function(e) e$year == y, published))))
+  Filter(function(g) length(g$entries) > 0, groups)
+}
+
+# Everything on the homepage; years before `open_from` start folded
+print_pubs <- function(pubs, open_from) {
+  groups <- pub_groups(pubs)
+  html <- function(gs) paste(vapply(gs, function(g) paste0(
+    '<div class="year"><h3>', g$label, '</h3><ul class="pubs">',
+    paste(vapply(g$entries, pub_item, ""), collapse = "\n"), "</ul></div>\n"), ""), collapse = "")
+  old <- Filter(function(g) g$year < open_from, groups)
+  raw_html(html(Filter(function(g) g$year >= open_from, groups)),
+           if (length(old)) paste0("<details><summary>Show ", sum(lengths(lapply(old, `[[`, "entries"))),
+                                   " earlier publications, ", old[[length(old)]]$year, "–", open_from - 1, "</summary>",
+                                   html(old), "</details>"))
 }

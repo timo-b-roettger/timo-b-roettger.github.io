@@ -3,6 +3,7 @@ project:
   output-dir: docs
   render: 
     - "*.qmd"
+  pre-render: assets/R/build_cv.R
   resources: 
     - "assets"
 

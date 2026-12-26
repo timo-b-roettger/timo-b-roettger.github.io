@@ -10,6 +10,10 @@ On GitHub, open **Actions > Add a publication > Run workflow**, paste the DOI an
 - When a preprint or in-press paper comes out, just add the new DOI. If the title is the same, it takes the old entry's place. If the title changed, also type some words of the old title in the last field.
 - To correct a detail, edit `assets/bib/publications_html.bib`. Work without a DOI is added there by hand.
 
+## CV
+
+Everything is in `content/cv.yml`: positions, education, funding, leadership and the summary paragraph. The CV section and `assets/pdf/CV_Timo_Roettger.pdf` are both rebuilt from it, and the PDF takes its publication list from the same place as the homepage. The look of the PDF is in `assets/cv/cv.typ`.
+
 ## Projects
 
 One file per project in `content/projects/`. The number at the start of the file name sets the order. To add a project, copy a file and change it. To retire one, delete it or start its name with `_`.
@@ -17,6 +21,7 @@ One file per project in `content/projects/`. The number at the start of the file
     ---
     title: ICONIC
     subtitle: One line under the title
+    summary: One sentence, shown on the card
     photo: my-photo.jpg              # in assets/img/projects/; leave out if none
     photo_alt: What the photo shows
     funder: Research Council of Norway, 2024–2028
@@ -30,6 +35,8 @@ One file per project in `content/projects/`. The number at the start of the file
         url: https://...
     ---
     The blurb, in Markdown.
+
+The card shows the title, subtitle and summary. Everything else opens with its More button.
 
 ## Lab
 

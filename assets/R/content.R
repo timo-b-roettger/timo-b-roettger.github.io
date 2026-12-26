@@ -13,30 +13,45 @@ photo_path <- function(folder, file) {
 
 print_projects <- function(pubs, dir = "content/projects") {
   files <- sort(list.files(dir, "^[^_].*\\.md$", full.names = TRUE))
-  for (f in files) {
+  projects <- lapply(files, function(f) {
     lines <- readLines(f, encoding = "UTF-8", warn = FALSE)
     marks <- which(lines == "---")
     p <- yaml::yaml.load(paste(lines[(marks[1] + 1):(marks[2] - 1)], collapse = "\n"))
-    blurb <- lines[-seq_len(marks[2])]
+    if (is.null(p$summary)) stop("No summary in ", f)
+    p$blurb <- lines[-seq_len(marks[2])]
+    p$file <- f
+    p$id <- paste0("project-", sub("^[0-9]+-", "", tools::file_path_sans_ext(basename(f))))
+    p
+  })
 
-    picture <- if (is.null(p$photo)) sprintf('<div class="pic name" aria-hidden="true">%s</div>', esc(p$title)) else
-      sprintf('<img class="pic" src="%s" alt="%s" loading="lazy">', photo_path("projects", p$photo), esc(p$photo_alt %or% ""))
-    raw_html('<article class="project">', picture, '<div class="text"><h3>', esc(p$title), "</h3>",
+  # The cards
+  raw_html('<ul class="cards">', paste(vapply(projects, function(p) paste0(
+    "<li><h3>", esc(p$title), "</h3>", if (!is.null(p$subtitle)) paste0('<p class="sub">', esc(p$subtitle), "</p>"),
+    "<p>", esc(p$summary), '</p><button type="button" class="button" data-opens="', p$id,
+    '" aria-label="More about ', esc(p$title), '">More</button></li>'), ""), collapse = ""), "</ul>")
+
+  # What each More button opens
+  for (p in projects) {
+    raw_html('<dialog class="project" id="', p$id, '" aria-labelledby="', p$id, '-title">',
+             '<form method="dialog"><button class="close" aria-label="Close">&times;</button></form>',
+             if (!is.null(p$photo)) sprintf('<img src="%s" alt="%s" loading="lazy">',
+                                            photo_path("projects", p$photo), esc(p$photo_alt %or% "")),
+             '<h3 id="', p$id, '-title">', esc(p$title), "</h3>",
              if (!is.null(p$subtitle)) paste0('<p class="sub">', esc(p$subtitle), "</p>"))
-    cat("\n", blurb, "\n", sep = "\n")
+    cat("\n", p$blurb, "\n", sep = "\n")
 
     people <- vapply(p$collaborators, function(x) link_to(x$name, x$url), "")
     links <- vapply(p$links, function(x) link_to(x$text, x$url), "")
     fact <- function(label, x) if (length(x)) paste0("<dt>", label, "</dt><dd>", paste(x, collapse = ", "), "</dd>")
     papers <- vapply(p$papers, function(key) {
       hit <- Filter(function(e) e$id == key, pubs)
-      if (length(hit) != 1) stop("No publication with key ", key, " (in ", f, ")")
+      if (length(hit) != 1) stop("No publication with key ", key, " (in ", p$file, ")")
       pub_item(hit[[1]], year = TRUE)
     }, "")
     raw_html("<dl>", fact("With", people), fact("Funded by", if (!is.null(p$funder)) esc(p$funder)),
-             fact("More", links), "</dl>",
+             fact("Links", links), "</dl>",
              if (length(papers)) paste0('<ul class="pubs">', paste(papers, collapse = ""), "</ul>"),
-             "</div></article>")
+             "</dialog>")
   }
 }
 
