@@ -80,11 +80,12 @@ sections:
           including personnel election mechanisms, study selection mechanisms, role definitions and code of conduct;
           oversight and project management of NORRN research projects.
 
-# Shown in the PDF above the publication list. The numbers are typed by hand.
+# Shown in the PDF above the publication list. {citations} and {h_index} come from
+# content/metrics.yml; the other numbers are typed by hand.
 publication_summary: >-
   Of my 46 peer-reviewed publications, I am sole or shared first author on 28, senior author (last) on 4, and
   contributing author on 14, reflecting a strong independent research profile combined with leadership and collegial
   cooperation in international collaborations and team science projects. I have given a total of 30 invited talks at
   workshops and colloquia, and >50 (co-)authored presentations at international conferences with peer-reviewing, 30 of
   which I have presented myself. While reductive measures of impact never provide a full picture, my citations (via
-  Google Scholar) indicate a strong impact of my work with >2000 citations and an h-index of 26.
+  Google Scholar) indicate a strong impact of my work with {citations} citations and an h-index of {h_index}.
