@@ -8,6 +8,7 @@ On GitHub, open **Actions > Add a publication > Run workflow**, paste the DOI an
 
 - **Status** is `published` unless you choose `in press` or `under review`.
 - When a preprint or in-press paper comes out, just add the new DOI. If the title is the same, it takes the old entry's place. If the title changed, also type some words of the old title in the last field.
+- The citation figures above the list are in `content/metrics.yml`. Copy them from Google Scholar now and then, and change the date with them.
 - To correct a detail, edit `assets/bib/publications_html.bib`. Work without a DOI is added there by hand.
 
 ## CV

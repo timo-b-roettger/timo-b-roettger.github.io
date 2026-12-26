@@ -1,5 +1,6 @@
 // The look of the PDF CV. The content is in content/cv.yml and the .bib file.
 #let cv = yaml("/content/cv.yml")
+#let metrics = yaml("/content/metrics.yml")
 #let pubs = json("/.quarto/cv-publications.json")
 #let accent = rgb("#2B7F77")
 #let muted = rgb("#55605e")
@@ -42,7 +43,7 @@
 }
 
 #heading-line("Publications")
-#cv.publication_summary
+#cv.publication_summary.replace("{citations}", str(metrics.citations)).replace("{h_index}", str(metrics.h_index))
 #v(0.3cm)
 #for g in pubs {
   for (i, p) in g.items.enumerate() {

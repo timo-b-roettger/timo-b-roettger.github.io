@@ -94,6 +94,16 @@ dialog.project {
 }
 body:has(dialog[open]) { overflow: hidden; }
 
+.metrics {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px);
+  dl { display: flex; flex-wrap: wrap; gap: 24px clamp(28px, 4vw, 56px); margin: 0; }
+  dl div { display: flex; flex-direction: column-reverse; }
+  dt { font-weight: 400; color: #a9b4b2; }
+  dd { margin: 0; color: #fff; font-size: clamp(1.9rem, 3.2vw, 2.8rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  p { margin: 0; max-width: 40em; font-size: .95rem; }
+  a { text-decoration-color: $accent; text-underline-offset: 4px; }
+}
+
 .lead { max-width: 36em; font-size: 1.2rem; margin-bottom: clamp(28px, 4vw, 48px); }
 .people {
   list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px;
@@ -156,6 +166,7 @@ summary:hover { background: $accent; }
   }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .year { grid-template-columns: minmax(0, 1fr); }
+  .metrics { grid-template-columns: minmax(0, 1fr); }
   .year { gap: 14px; }
   .cv li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
