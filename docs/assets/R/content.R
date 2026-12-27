@@ -26,8 +26,9 @@ print_projects <- function(pubs, dir = "content/projects") {
 
   # The cards
   raw_html('<ul class="cards">', paste(vapply(projects, function(p) paste0(
-    "<li><h3>", esc(p$title), "</h3>", if (!is.null(p$subtitle)) paste0('<p class="sub">', esc(p$subtitle), "</p>"),
-    "<p>", esc(p$summary), '</p><button type="button" class="button" data-opens="', p$id,
+    "<li>", if (!is.null(p$icon)) sprintf('<img class="icon" src="%s" alt="">', photo_path("icons", p$icon)),
+    '<div class="text"><h3>', esc(p$title), "</h3>", if (!is.null(p$subtitle)) paste0('<p class="sub">', esc(p$subtitle), "</p>"),
+    "<p>", esc(p$summary), '</p></div><button type="button" class="button" data-opens="', p$id,
     '" aria-label="More about ', esc(p$title), '">More</button></li>'), ""), collapse = ""), "</ul>")
 
   # What each More button opens

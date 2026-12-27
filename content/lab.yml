@@ -9,16 +9,18 @@ groups:
       - name: Anna Persson
         url: https://annaspersson.github.io/
         about: Works on how vowel systems are shaped and perceived, how listeners adapt to them, and how signal systems evolve.
-        # photo: anna-persson.jpg
+        photo: anna-persson.jpg
 
   - title: PhD students
     people:
       - name: Jemima Agnew
         url: https://jemimaagnew.com/
         about: Works on prosody and gesture and how both synchronize in communication.
+        photo: jemima-agnew.jpg
       - name: Elena Canamaque Varona
         url: https://www.hf.uio.no/iln/english/people/aca/linguistics/temporary/elenacv/index.html
         about: Uses iterated learning and corpus analyses to study iconicity.
+        photo: elena-canamaque-varona.jpg
 
   - title: Alumni
     people: []

@@ -14,7 +14,7 @@ Run `git pull` before you next work on your own computer.
 
 ## CV
 
-Everything is in `content/cv.yml`: positions, education, funding, leadership and the summary paragraph. The CV section and `assets/pdf/CV_Timo_Roettger.pdf` are both rebuilt from it, and the PDF takes its publication list from the same place as the homepage. The look of the PDF is in `assets/cv/cv.typ`.
+Everything is in `content/cv.yml`: positions, education, funding, leadership and the summary paragraph. `assets/pdf/CV_Timo_Roettger.pdf` is rebuilt from it and takes its publication list from the same place as the homepage. The look of the PDF is in `assets/cv/cv.typ`.
 
 ## Projects
 
@@ -24,6 +24,7 @@ One file per project in `content/projects/`. The number at the start of the file
     title: ICONIC
     subtitle: One line under the title
     summary: One sentence, shown on the card
+    icon: kiki.svg                   # white picture in assets/img/icons/; leave out if none
     photo: my-photo.jpg              # in assets/img/projects/; leave out if none
     photo_alt: What the photo shows
     funder: Research Council of Norway, 2024–2028
@@ -42,4 +43,4 @@ The card shows the title, subtitle and summary. Everything else opens with its M
 
 ## Lab
 
-Everyone is in `content/lab.yml`. Photos go in `assets/img/people/`; without one, initials are shown. When someone leaves, move their entry to `Alumni`. A group with nobody in it is not shown.
+Everyone is in `content/lab.yml`. Photos go in `assets/img/people/`; without one, initials are shown. The page shows them round and in black and white. When someone leaves, move their entry to `Alumni`. A group with nobody in it is not shown.

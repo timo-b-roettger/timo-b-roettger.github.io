@@ -1,6 +1,7 @@
 ---
 title: ICONIC
 subtitle: The emergence and stabilisation of iconicity in human speech
+icon: kiki.svg
 summary: We ask how words come to sound like what they mean, and whether that resemblance can last.
 funder: Research Council of Norway, 2024–2028
 collaborators:
