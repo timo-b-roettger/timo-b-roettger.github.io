@@ -46,8 +46,12 @@ print_projects <- function(pubs, dir = "content/projects") {
     fact <- function(label, x) if (length(x)) paste0("<dt>", label, "</dt><dd>", paste(x, collapse = ", "), "</dd>")
     papers <- vapply(p$papers, function(key) {
       hit <- Filter(function(e) e$id == key, pubs)
-      if (length(hit) != 1) stop("No publication with key ", key, " (in ", p$file, ")")
-      pub_item(hit[[1]], year = TRUE)
+      # A renamed or deleted entry must not keep the rest of the site from updating
+      if (!length(hit)) {
+        warning("No publication with key ", key, " (in ", p$file, ")", call. = FALSE)
+        return("")
+      }
+      pub_item(hit[[1]])
     }, "")
     raw_html("<dl>", fact("With", people), fact("Funded by", if (!is.null(p$funder)) esc(p$funder)),
              fact("Links", links), "</dl>",
