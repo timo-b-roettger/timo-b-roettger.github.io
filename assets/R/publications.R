@@ -25,35 +25,6 @@ link_of <- function(e) {
   if (grepl("^http", doi)) doi else paste0("https://doi.org/", doi)
 }
 
-# The next two are for the PDF CV
-author_line <- function(e) {
-  who <- vapply(e$author, function(a) {
-    if (!is.null(a$literal)) return(a$literal)
-    given <- strsplit(a$given %or% "", "[ .]+")[[1]]
-    initials <- paste0(substr(given[nzchar(given)], 1, 1), ".", collapse = " ")
-    family <- paste(c(a$`non-dropping-particle`, a$`dropping-particle`, a$family), collapse = " ")
-    trimws(paste(if (length(given)) initials, family))
-  }, "")
-  me <- grepl("R(oe|\u00f6)ttger$", who)
-  who[me] <- paste0("<b>", who[me], "</b>")
-  if (length(who) <= 6) return(paste(who, collapse = ", "))
-  # Long author lists: the first three, and me wherever I am in the list
-  pos <- which(me)[1]
-  line <- paste(who[1:3], collapse = ", ")
-  if (is.na(pos) || pos <= 3) return(paste0(line, " et al."))
-  paste0(line, if (pos > 4) ", … ", if (pos == 4) ", ", who[pos],
-         if (pos < length(who)) " et al.")
-}
-
-venue_line <- function(e) {
-  venue <- e$`container-title` %or% e$publisher %or% ""
-  numbers <- paste0(e$volume %or% "", if (!is.null(e$volume) && !is.null(e[["issue"]])) paste0("(", e[["issue"]], ")"))
-  where <- paste(c(if (nzchar(venue)) paste0("<i>", venue, "</i>"),
-                   if (nzchar(numbers)) numbers), collapse = " ")
-  if (!is.null(e$page)) where <- paste0(where, ", ", gsub("-+", "–", e$page))
-  where
-}
-
 # Names the APA way, "Roettger, T. B.", with mine in bold
 apa_names <- function(e) {
   who <- vapply(e$author, function(a) {

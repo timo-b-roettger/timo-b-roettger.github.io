@@ -20,7 +20,6 @@ include-after-body: assets/js/tabs.html
 
 # Publications come from assets/bib/publications_html.bib, which explains itself.
 # Projects and lab members are in content/, see content/README.md.
-# The PDF CV is in content/cv.yml.
 # The functions that turn entries into HTML are in assets/R/publications.R.
 source("assets/R/publications.R")
 source("assets/R/content.R")
@@ -72,7 +71,7 @@ print_pubs(pubs, open_from = 2022)
 ::: {#cv .band}
 ## CV
 
-[Download CV (PDF)](assets/pdf/CV_Timo_Roettger.pdf){.button} [Extended CV, November 2025 (PDF)](assets/pdf/New_CV_Timo_Roettger.pdf){.button .quiet}
+[Show detailed CV](assets/pdf/New_CV_Timo_Roettger.pdf){.button}
 :::
 
 ::: {#contact .band}
