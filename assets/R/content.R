@@ -48,7 +48,7 @@ print_projects <- function(pubs, dir = "content/projects") {
       hit <- Filter(function(e) e$id == key, pubs)
       # A renamed or deleted entry must not keep the rest of the site from updating
       if (!length(hit)) {
-        warning("No publication with key ", key, " (in ", p$file, ")", call. = FALSE)
+        cat("Left out: no publication with key ", key, " (in ", p$file, ")\n", sep = "", file = stderr())
         return("")
       }
       pub_item(hit[[1]])
