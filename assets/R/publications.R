@@ -99,7 +99,8 @@ pub_item <- function(e) {
   paste0('<li><p class="ref">', short, " (", if (e$status == "published") e$year else e$status, '). <span class="t">',
          title, "</span>", if (!grepl("[.?!]$", e$title)) ".", if (length(source)) paste0(" ", source, "."),
          if (!is.null(url)) sprintf(' <a href="%s">%s</a>', url, url), "</p>",
-         if (n > 5) paste0('<details class="authors"><summary>All ', n, " authors</summary><p>",
+         if (n > 5) paste0('<details class="authors"><summary><span class="more">View all authors</span>',
+                           '<span class="less">Hide all authors</span></summary><p>',
                            all_names(names$who), "</p></details>"), "</li>")
 }
 
