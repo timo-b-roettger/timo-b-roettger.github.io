@@ -8,7 +8,7 @@ Run `git pull` before you next work on your own computer.
 
 **Add a paper, or swap a preprint for the published version:** open **Actions > Add a publication > Run workflow** and paste the DOI. If the title is the same, the new entry takes the old one's place. If the title changed, also type some words of the old title in the last field.
 
-**Change an existing entry:** edit [publications_html.bib](https://github.com/timo-b-roettger/timo-b-roettger.github.io/edit/main/assets/bib/publications_html.bib). The top of the file explains how. This is also where work without a DOI is added.
+**Change an existing entry:** edit [publications_html.bib](https://github.com/timo-b-roettger/timo-b-roettger.github.io/edit/main/assets/bib/publications_html.bib). The top of the file explains how. The list is in APA style, so write titles with capitals only for the first word, the word after a colon, and names. A title that came in with a DOI may need this. This is also where work without a DOI is added.
 
 **Citation figures:** edit `content/metrics.yml`. Copy them from Google Scholar now and then, and change the date with them.
 

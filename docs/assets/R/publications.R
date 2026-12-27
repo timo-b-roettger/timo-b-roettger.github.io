@@ -19,6 +19,13 @@ read_pubs <- function(file) {
   })
 }
 
+link_of <- function(e) {
+  doi <- e$DOI %or% NULL
+  if (is.null(doi)) return(e$URL %or% NULL)
+  if (grepl("^http", doi)) doi else paste0("https://doi.org/", doi)
+}
+
+# The next two are for the PDF CV
 author_line <- function(e) {
   who <- vapply(e$author, function(a) {
     if (!is.null(a$literal)) return(a$literal)
@@ -38,29 +45,62 @@ author_line <- function(e) {
          if (pos < length(who)) " et al.")
 }
 
-link_of <- function(e) {
-  doi <- e$DOI %or% NULL
-  if (is.null(doi)) return(e$URL %or% NULL)
-  if (grepl("^http", doi)) doi else paste0("https://doi.org/", doi)
-}
-
-venue_line <- function(e, year = FALSE) {
+venue_line <- function(e) {
   venue <- e$`container-title` %or% e$publisher %or% ""
   numbers <- paste0(e$volume %or% "", if (!is.null(e$volume) && !is.null(e[["issue"]])) paste0("(", e[["issue"]], ")"))
   where <- paste(c(if (nzchar(venue)) paste0("<i>", venue, "</i>"),
                    if (nzchar(numbers)) numbers), collapse = " ")
   if (!is.null(e$page)) where <- paste0(where, ", ", gsub("-+", "–", e$page))
-  if (year) where <- paste(c(if (nzchar(where)) where, e$year), collapse = ", ")
   where
 }
 
-pub_item <- function(e, year = FALSE) {
+# Names the APA way, "Roettger, T. B.", with mine in bold
+apa_names <- function(e) {
+  who <- vapply(e$author, function(a) {
+    if (!is.null(a$literal)) return(a$literal)
+    given <- strsplit(a$given %or% "", "[ .]+")[[1]]
+    initials <- vapply(strsplit(given[nzchar(given)], "-"), function(x)
+      paste0(toupper(substr(x[nzchar(x)], 1, 1)), ".", collapse = "-"), "")
+    family <- paste(c(a$`non-dropping-particle`, a$`dropping-particle`, a$family), collapse = " ")
+    paste(c(family, if (length(initials)) paste(initials, collapse = " ")), collapse = ", ")
+  }, "")
+  me <- grepl("^R(oe|\u00f6)ttger,", who)
+  who[me] <- paste0("<b>", who[me], "</b>")
+  list(who = who, me = which(me)[1])
+}
+
+all_names <- function(who) {
+  n <- length(who)
+  if (n < 2) who else paste0(paste(who[-n], collapse = ", "), ", &amp; ", who[n])
+}
+
+# At most `show` names: the first ones, and me in my place, with … for the names left out
+short_names <- function(who, me, show = 5) {
+  if (length(who) <= show) return(all_names(who))
+  if (is.na(me) || me <= show) return(paste0(paste(who[1:show], collapse = ", "), ", …"))
+  paste0(paste(who[1:(show - 1)], collapse = ", "), ", … ", who[me], if (me < length(who)) ", …")
+}
+
+# One reference in APA style (7th edition)
+pub_item <- function(e) {
+  names <- apa_names(e)
+  n <- length(names$who)
+  short <- short_names(names$who, names$me)
+  journal <- e$`container-title`
+  title <- if (is.null(journal)) paste0("<i>", e$title, "</i>") else e$title
+  source <- if (is.null(journal)) e$publisher else {
+    pages <- gsub("-+", "–", e$page %or% "")
+    issue <- if (!is.null(e[["issue"]])) paste0("(", e[["issue"]], ")")
+    paste(c(paste0("<i>", paste(c(journal, e$volume), collapse = ", "), "</i>", if (!is.null(e$volume)) issue),
+            if (nzchar(pages)) if (grepl("–", pages)) pages else paste("Article", pages)), collapse = ", ")
+  }
   url <- link_of(e)
-  title <- if (is.null(url)) e$title else
-    sprintf('<a href="%s">%s</a>', htmltools::htmlEscape(url, TRUE), e$title)
-  where <- venue_line(e, year)
-  sprintf('<li><p class="t">%s</p><p class="a">%s</p>%s</li>', title, author_line(e),
-          if (nzchar(where)) paste0('<p class="v">', where, "</p>") else "")
+  if (!is.null(url)) url <- htmltools::htmlEscape(url, TRUE)
+  paste0('<li><p class="ref">', short, " (", if (e$status == "published") e$year else e$status, '). <span class="t">',
+         title, "</span>", if (!grepl("[.?!]$", e$title)) ".", if (length(source)) paste0(" ", source, "."),
+         if (!is.null(url)) sprintf(' <a href="%s">%s</a>', url, url), "</p>",
+         if (n > 5) paste0('<details class="authors"><summary>All ', n, " authors</summary><p>",
+                           all_names(names$who), "</p></details>"), "</li>")
 }
 
 # Under review, in press, then each year from the latest
