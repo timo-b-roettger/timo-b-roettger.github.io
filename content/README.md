@@ -14,7 +14,7 @@ Run `git pull` before you next work on your own computer.
 
 ## CV
 
-Everything is in `content/cv.yml`: positions, education, funding, leadership and the summary paragraph. `assets/pdf/CV_Timo_Roettger.pdf` is rebuilt from it and takes its publication list from the same place as the homepage. The look of the PDF is in `assets/cv/cv.typ`.
+The button on the homepage opens `assets/pdf/New_CV_Timo_Roettger.pdf`. It does not update by itself. To update your CV, open [assets/pdf](https://github.com/timo-b-roettger/timo-b-roettger.github.io/tree/main/assets/pdf), press **Add file > Upload files** and upload the new PDF under exactly that name.
 
 ## Projects
 
