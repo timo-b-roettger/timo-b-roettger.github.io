@@ -1,6 +1,7 @@
 ---
 title: ManyLanguages
 subtitle: Big team science for the language sciences
+icon: manylanguages.svg
 summary: A global network of labs that runs language studies together, across many languages.
 our white paper:
   - faytak-etal_Team_journalarticle_2026

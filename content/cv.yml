@@ -1,10 +1,7 @@
-# Your CV. The CV section of the homepage and the PDF are both built from this
-# file, so change things here only. The publication list in the PDF comes from
+# Your CV. The PDF on the homepage is built from this file. The publication list in the PDF comes from
 # assets/bib/publications_html.bib and needs nothing here.
 #
-# A section with "pdf_only: true" is not shown on the homepage.
 # Each entry can have: when, title, place, note, amount, duties.
-# "amount" and "duties" are shown in the PDF only.
 
 name: Dr. Timo B. Roettger
 role: Professor of Linguistics
@@ -50,7 +47,6 @@ sections:
         note: "Thesis: Zur Generalisierbarkeit wortprosodischer Phänomene im Lexikon (‘On the Generalizability of Word Prosodic Phenomena in the Lexicon’)"
 
   - title: Funding
-    pdf_only: true
     entries:
       - when: 2024–2028
         title: ICONIC – The emergence and stabilisation of iconicity in human speech (PI)
@@ -63,7 +59,6 @@ sections:
         amount: "€49,000"
 
   - title: Leadership
-    pdf_only: true
     entries:
       - when: since 2023
         title: ManyLanguages Consortium

@@ -1,6 +1,7 @@
 ---
 title: Metascience
 subtitle: Better methodological practices across the language sciences
+icon: hexagons.svg
 summary: We study how research on language is done, and how to make it more transparent and robust.
 papers:
   - etemady-Roettger_Errors_journalarticle_2025

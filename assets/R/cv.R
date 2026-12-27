@@ -1,17 +1,4 @@
-# The CV section of the homepage, and the data for the PDF (assets/cv/cv.typ).
-# The content is in content/cv.yml.
-
-cv_html <- function(file = "content/cv.yml") {
-  cv <- yaml::read_yaml(file)
-  cv$sections <- Filter(function(s) !isTRUE(s$pdf_only), cv$sections)
-  line <- function(x, class) if (!is.null(x)) sprintf('<p class="%s">%s</p>', class, esc(x))
-  entry <- function(e) paste0('<li><span class="when">', esc(e$when), "</span><div>", line(e$title, "t"),
-                              line(e$place, "a"), line(e$note, "a"), "</div></li>")
-  groups <- vapply(cv$sections, function(s) paste0(
-    '<div class="year"><h3>', esc(s$title), '</h3><ul class="pubs cv">',
-    paste(vapply(s$entries, entry, ""), collapse = ""), "</ul></div>"), "")
-  raw_html(paste(groups, collapse = "\n"))
-}
+# The publication list for the PDF CV (assets/cv/cv.typ).
 
 # Publications as plain data for Typst, which gets no HTML
 cv_publications <- function(pubs) {
